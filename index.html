@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Urodziny Sary 🎉</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4e7f4 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow-x: hidden;
+            color: #2d3748;
+            position: relative;
+        }
+
+        .floating {
+            position: absolute;
+            z-index: 1;
+        }
+
+        .floating:nth-child(1) {
+            top: 10%;
+            left: 5%;
+            font-size: 3rem;
+            animation: float 8s infinite ease-in-out;
+        }
+
+        .floating:nth-child(2) {
+            top: 20%;
+            right: 8%;
+            font-size: 2.5rem;
+            animation: float 7s infinite ease-in-out 1s;
+        }
+
+        .floating:nth-child(3) {
+            bottom: 15%;
+            left: 15%;
+            font-size: 2.8rem;
+            animation: float 9s infinite ease-in-out 0.5s;
+        }
+
+        .floating:nth-child(4) {
+            bottom: 25%;
+            right: 10%;
+            font-size: 3.2rem;
+            animation: float 6s infinite ease-in-out 1.5s;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(10deg); }
+        }
+
+        .container {
+            text-align: center;
+            max-width: 500px;
+            padding: 40px 30px;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 24px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            z-index: 10;
+            position: relative;
+            transition: transform 0.5s ease, box-shadow 0.3s ease;
+        }
+
+        .container:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.12);
+        }
+
+        /* Headings */
+        h1 {
+            font-size: 2.4rem;
+            margin-bottom: 20px;
+            font-weight: 700;
+            color: #2b6cb0;
+            letter-spacing: -0.5px;
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        h1::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(to right, #f6ad55, #fc8181);
+            border-radius: 2px;
+        }
+
+        #age-counter {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            color: #4a5568;
+            font-weight: 500;
+        }
+
+        #seconds {
+            font-weight: 700;
+            color: #e53e3e;
+            font-size: 1.3em;
+        }
+
+        /* Buttons */
+        .buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .btn {
+            padding: 16px 32px;
+            border: none;
+            border-radius: 16px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.1);
+            z-index: -1;
+            transform: scale(0, 1);
+            transform-origin: right center;
+            transition: transform 0.4s ease;
+        }
+
+        .btn:hover::after {
+            transform: scale(1, 1);
+            transform-origin: left center;
+        }
+
+        .btn:active {
+            transform: scale(0.98);
+        }
+
+        .btn-gift {
+            background: linear-gradient(135deg, #63b3ed, #4299e1);
+            color: white;
+        }
+
+        .btn-gift:hover {
+            background: linear-gradient(135deg, #4299e1, #3182ce);
+            box-shadow: 0 8px 20px rgba(66, 153, 225, 0.3);
+        }
+
+        .btn-disco {
+            background: linear-gradient(135deg, #f6ad55, #ed64a6);
+            color: white;
+        }
+
+        .btn-disco:hover {
+            background: linear-gradient(135deg, #ed64a6, #d53f8c);
+            box-shadow: 0 8px 20px rgba(237, 100, 166, 0.3);
+        }
+
+        .btn i {
+            font-size: 1.4rem;
+        }
+
+        /* Ribbon */
+        .ribbon {
+            position: fixed;
+            top: 20px;
+            right: -60px;
+            transform: rotate(45deg);
+            background: linear-gradient(135deg, #f56565, #ed64a6);
+            color: white;
+            padding: 12px 60px;
+            font-weight: bold;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.6rem;
+            z-index: 100;
+            animation: ribbonFloat 4s ease-in-out infinite;
+        }
+
+        @keyframes ribbonFloat {
+            0%, 100% { top: 20px; }
+            50% { top: 30px; }
+        }
+
+        /* Confetti */
+        #confetti {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 5;
+        }
+
+        /* Balloons */
+        #balloons {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 2;
+            pointer-events: none;
+        }
+
+        .balloon {
+            position: absolute;
+            bottom: -150px;
+            width: 50px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(120deg, #ff6b9c, #ff8e53);
+            animation: float 8s infinite ease-in;
+            box-shadow: inset -7px -7px 15px rgba(0, 0, 0, 0.1);
+            z-index: 1;
+        }
+
+        .balloon::after {
+            content: "";
+            position: absolute;
+            bottom: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 2px;
+            height: 20px;
+            background: rgba(0, 0, 0, 0.1);
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-120vh) rotate(15deg); opacity: 0; }
+        }
+
+        /* Click animation */
+        @keyframes floatUp {
+            0% { transform: translateY(0) scale(1); opacity: 1; }
+            100% { transform: translateY(-100px) scale(0.5); opacity: 0; }
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            .container {
+                padding: 30px 20px;
+                margin: 0 20px;
+            }
+            
+            h1 {
+                font-size: 1.9rem;
+            }
+            
+            #age-counter {
+                font-size: 1rem;
+            }
+            
+            .btn {
+                padding: 14px 24px;
+                font-size: 1rem;
+            }
+            
+            .ribbon {
+                font-size: 1.3rem;
+                padding: 10px 50px;
+            }
+            
+            .floating {
+                font-size: 2rem !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating decorative elements -->
+    <div class="floating">🎂</div>
+    <div class="floating">🎁</div>
+    <div class="floating">🎈</div>
+    <div class="floating">✨</div>
+    
+    <!-- Ribbon -->
+    <div class="ribbon">
+        <span>🎂 Sto lat! 🎂</span>
+    </div>
+    
+    <!-- Main container -->
+    <div class="container">
+        <h1 id="greeting">Wszystkiego najlepszego, Sara!</h1>
+        <p id="age-counter">Masz już <span id="seconds"></span> sekund!</p>
+        
+        <!-- Buttons -->
+        <div class="buttons">
+            <button id="gift-btn" class="btn btn-gift">
+                <i class="fas fa-gift"></i> Życzenia
+            </button>
+            <button id="disco-btn" class="btn btn-disco">
+                <i class="fas fa-music"></i> Włącz imprezę!
+            </button>
+        </div>
+    </div>
+
+    <!-- Canvas elements -->
+    <canvas id="confetti"></canvas>
+    <div id="balloons"></div>
+
+    <script>
+        // 🎈 Age counter in seconds
+        const birthDate = new Date("2002-08-10T00:00:00");
+        setInterval(() => {
+            const now = new Date();
+            const seconds = Math.floor((now - birthDate) / 1000);
+            document.getElementById("seconds").textContent = seconds.toLocaleString();
+        }, 1000);
+
+        // 🎁 Navigate to gift page
+        document.getElementById("gift-btn").addEventListener("click", () => {
+            // Add animation before navigating
+            document.body.classList.add('fade-out');
+            setTimeout(() => {
+                window.location.href = "prezent.html";
+            }, 500);
+        });
+
+        // 🎊 Confetti
+        const confettiCanvas = document.getElementById("confetti");
+        const ctx = confettiCanvas.getContext("2d");
+        confettiCanvas.width = window.innerWidth;
+        confettiCanvas.height = window.innerHeight;
+
+        const confettiPieces = [];
+        const confettiColors = ['#63b3ed', '#f6ad55', '#68d391', '#fc8181', '#b794f4'];
+        
+        for (let i = 0; i < 150; i++) {
+            confettiPieces.push({
+                x: Math.random() * confettiCanvas.width,
+                y: Math.random() * confettiCanvas.height - 100,
+                r: Math.random() * 6 + 4,
+                d: Math.random() * 50,
+                color: confettiColors[Math.floor(Math.random() * confettiColors.length)]
+            });
+        }
+
+        function drawConfetti() {
+            ctx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+            confettiPieces.forEach(p => {
+                ctx.beginPath();
+                ctx.fillStyle = p.color;
+                ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                ctx.fill();
+            });
+            updateConfetti();
+        }
+
+        function updateConfetti() {
+            confettiPieces.forEach(p => {
+                p.y += Math.cos(p.d) + 1 + p.r/8;
+                p.x += Math.sin(p.d) * 0.5;
+                p.d += 0.05;
+                
+                if (p.y > confettiCanvas.height) {
+                    p.x = Math.random() * confettiCanvas.width;
+                    p.y = -20;
+                }
+            });
+        }
+
+        setInterval(drawConfetti, 25);
+
+        function createBalloon() {
+            const balloon = document.createElement("div");
+            balloon.classList.add("balloon");
+            balloon.style.left = Math.random() * 100 + "vw";
+            
+            const colors = [
+                'linear-gradient(120deg, #ff6b9c, #ff8e53)',
+                'linear-gradient(120deg, #63b3ed, #4299e1)',
+                'linear-gradient(120deg, #68d391, #48bb78)',
+                'linear-gradient(120deg, #f6ad55, #ed8936)',
+                'linear-gradient(120deg, #b794f4, #9f7aea)'
+            ];
+            
+            balloon.style.background = colors[Math.floor(Math.random() * colors.length)];
+            balloon.style.animationDuration = (Math.random() * 4 + 6) + "s";
+            document.getElementById("balloons").appendChild(balloon);
+
+            setTimeout(() => balloon.remove(), 10000);
+        }
+
+        setInterval(createBalloon, 800);
+
+        // 🌈 Background change
+        function changeBackground() {
+            const hue1 = Math.floor(Math.random() * 360);
+            const hue2 = Math.floor(Math.random() * 360);
+            const saturation = Math.floor(Math.random() * 30 + 70);
+            
+            document.body.style.background = `
+                radial-gradient(circle at ${Math.random()*100}% ${Math.random()*100}%, 
+                    hsla(${hue1}, ${saturation}%, 85%, 0.2) 0%, 
+                    transparent 25%),
+                radial-gradient(circle at ${Math.random()*100}% ${Math.random()*100}%, 
+                    hsla(${hue2}, ${saturation}%, 85%, 0.2) 0%, 
+                    transparent 30%),
+                linear-gradient(135deg, 
+                    hsl(${hue1}, ${saturation}%, 95%), 
+                    hsl(${hue2}, ${saturation}%, 85%))`;
+            
+            // Container animation
+            document.querySelector('.container').style.transform = 
+                `scale(${1 + Math.random()*0.03}) rotate(${Math.random()*1-0.5}deg)`;
+        }
+
+        // Change background every 10 seconds
+        setInterval(changeBackground, 10000);
+        
+        // First change after 1 second
+        setTimeout(changeBackground, 1000);
+
+        // ✨ Click emojis
+        document.addEventListener('click', (e) => {
+            const emojis = ['🎉', '🎂', '🎁', '🎈', '✨', '❤️', '🥳'];
+            const emoji = document.createElement("div");
+            emoji.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+            emoji.style.position = 'fixed';
+            emoji.style.left = `${e.clientX}px`;
+            emoji.style.top = `${e.clientY}px`;
+            emoji.style.fontSize = '2rem';
+            emoji.style.zIndex = '1000';
+            emoji.style.pointerEvents = 'none';
+            emoji.style.animation = 'floatUp 1.5s ease-out forwards';
+            emoji.style.userSelect = 'none';
+            
+            document.body.appendChild(emoji);
+            
+            setTimeout(() => {
+                emoji.remove();
+            }, 1500);
+        });
+
+        // 🎵 Disco mode
+        const colors = ['#ff6b6b', '#4e89ae', '#43658b', '#ed6663', '#ffa372'];
+        let discoInterval;
+
+        document.getElementById('disco-btn').addEventListener('click', function() {
+            if (discoInterval) {
+                clearInterval(discoInterval);
+                discoInterval = null;
+                document.body.style.background = '';
+                this.innerHTML = '<i class="fas fa-music"></i> Włącz imprezę!';
+            } else {
+                discoInterval = setInterval(() => {
+                    const color1 = colors[Math.floor(Math.random() * colors.length)];
+                    const color2 = colors[Math.floor(Math.random() * colors.length)];
+                    document.body.style.background = `linear-gradient(135deg, ${color1}, ${color2})`;
+                }, 300);
+                this.innerHTML = '<i class="fas fa-stop"></i> Wyłącz imprezę';
+            }
+        }); 
+    </script>
+</body>
+</html>
+
